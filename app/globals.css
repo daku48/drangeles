@@ -85,6 +85,32 @@ main:focus-visible {
   background: var(--paper);
 }
 
+.site-header::after {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--blue);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-header::after {
+    animation: scroll-progress auto linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .nav {
   position: relative;
   height: 100%;
@@ -117,6 +143,7 @@ main:focus-visible {
   gap: 0;
   flex: 0 0 auto;
   color: var(--ink-strong);
+  font-family: var(--font-mono);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.035em;
@@ -257,6 +284,16 @@ main:focus-visible {
   max-width: 720px;
 }
 
+.hero-copy h1,
+.section-heading h2,
+.about-card h3,
+.skill-card h3,
+.project-details h3,
+.resume-block h3,
+.contact-heading h2 {
+  font-family: var(--font-mono);
+}
+
 .eyebrow {
   margin: 0 0 18px;
   color: var(--blue);
@@ -288,7 +325,7 @@ main:focus-visible {
   margin: 0;
   font-size: clamp(52px, 7.1vw, 100px);
   font-weight: 500;
-  letter-spacing: -0.078em;
+  letter-spacing: -0.045em;
   line-height: 0.98;
 }
 
@@ -538,7 +575,7 @@ main:focus-visible {
   color: var(--ink-strong);
   font-size: clamp(38px, 5.2vw, 68px);
   font-weight: 500;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.04em;
   line-height: 1.04;
 }
 
@@ -602,7 +639,7 @@ main:focus-visible {
   color: var(--ink-strong);
   font-size: 22px;
   font-weight: 500;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .about-card p {
@@ -676,7 +713,7 @@ main:focus-visible {
   color: var(--ink-strong);
   font-size: 18px;
   font-weight: 500;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 
 .skill-list {
@@ -828,7 +865,7 @@ main:focus-visible {
   color: var(--ink-strong);
   font-size: clamp(24px, 3vw, 34px);
   font-weight: 500;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
   line-height: 1.12;
 }
 
@@ -968,7 +1005,7 @@ main:focus-visible {
   color: var(--ink-strong);
   font-size: 20px;
   font-weight: 500;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   line-height: 1.35;
 }
 
@@ -1037,7 +1074,7 @@ main:focus-visible {
   margin: 0;
   font-size: clamp(42px, 6.7vw, 86px);
   font-weight: 500;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.045em;
   line-height: 1.02;
 }
 
@@ -1662,6 +1699,16 @@ main:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .site-header::after {
+    display: none;
+  }
+
+  .project-card-featured .project-image {
+    animation: none;
+    clip-path: inset(0);
+    transform: none;
   }
 
   *,

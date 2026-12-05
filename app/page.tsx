@@ -200,7 +200,7 @@ export default function Home() {
             <div className="hero-copy">
               <p className="eyebrow hero-eyebrow">
                 <span className="eyebrow-mark" aria-hidden="true" />
-                BSIT student <span aria-hidden="true">/</span> Davao City
+                Davao City <span aria-hidden="true">/</span> Philippines
               </p>
               <h1 id="hero-title">
                 Aspiring front-end developer
@@ -209,11 +209,6 @@ export default function Home() {
               <p className="hero-role">
                 Dirke Angeles <span aria-hidden="true">·</span> Holy Cross of
                 Davao College
-              </p>
-              <p className="hero-description">
-                I&apos;m a BSIT student learning to build responsive websites
-                and thoughtful digital experiences, with an interest in
-                front-end development, UI/UX design, and back-end development.
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects">

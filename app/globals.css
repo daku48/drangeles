@@ -1,16 +1,16 @@
 :root {
-  color-scheme: light;
-  --paper: #f4f6fa;
-  --white: #ffffff;
-  --surface: #e9edf4;
-  --ink: #17243b;
-  --ink-strong: #101b30;
-  --muted: #59677e;
-  --line: #d7deea;
-  --navy: #111c32;
-  --blue: #244d8a;
-  --red: #bf2938;
-  --red-bright: #f06a75;
+  color-scheme: dark;
+  --paper: #0e1218;
+  --white: #e8ecf1;
+  --surface: #151b24;
+  --ink: #cbd4df;
+  --ink-strong: #f4f7fb;
+  --muted: #9aa4b2;
+  --line: #252d39;
+  --navy: #080c12;
+  --blue: #37a8ff;
+  --blue-hover: #1689df;
+  --blue-soft: #8dcaff;
   --font-sans: var(--font-geist-sans), "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -62,13 +62,13 @@ a[href] {
 button:focus-visible,
 a:focus-visible,
 main:focus-visible {
-  outline: 3px solid #e45460;
+  outline: 3px solid var(--blue);
   outline-offset: 4px;
 }
 
 ::selection {
-  background: #dbe5f4;
-  color: var(--ink-strong);
+  background: #164b78;
+  color: var(--white);
 }
 
 .page-wrap {
@@ -81,7 +81,7 @@ main:focus-visible {
   z-index: 100;
   inset: 0 0 auto;
   height: 78px;
-  border-bottom: 1px solid rgba(16, 27, 48, 0.11);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   background: var(--paper);
 }
 
@@ -100,7 +100,7 @@ main:focus-visible {
   top: -80px;
   left: 0;
   padding: 10px 16px;
-  background: var(--white);
+  background: var(--surface);
   color: var(--ink-strong);
   font-weight: 600;
 }
@@ -114,7 +114,7 @@ main:focus-visible {
   z-index: 110;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 0;
   flex: 0 0 auto;
   color: var(--ink-strong);
   font-size: 15px;
@@ -124,19 +124,6 @@ main:focus-visible {
 
 .nav-brand strong {
   font-weight: 700;
-}
-
-.nav-mark {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--red);
-  color: var(--white);
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 600;
 }
 
 .nav-links {
@@ -166,7 +153,7 @@ main:focus-visible {
   bottom: -7px;
   left: 0;
   height: 1px;
-  background: var(--red);
+  background: var(--blue);
   content: "";
   transform: scaleX(0);
   transform-origin: left center;
@@ -185,7 +172,7 @@ main:focus-visible {
 
 .nav-contact span {
   margin-left: 8px;
-  color: var(--red);
+  color: var(--blue);
 }
 
 .nav-toggle {
@@ -239,7 +226,7 @@ main:focus-visible {
   right: -15%;
   width: min(60vw, 760px);
   aspect-ratio: 1;
-  border: 1px solid rgba(125, 160, 212, 0.13);
+  border: 1px solid rgba(55, 168, 255, 0.16);
   border-radius: 50%;
   content: "";
   pointer-events: none;
@@ -251,7 +238,7 @@ main:focus-visible {
   right: -8%;
   width: min(43vw, 540px);
   aspect-ratio: 1;
-  border: 1px solid rgba(125, 160, 212, 0.1);
+  border: 1px solid rgba(55, 168, 255, 0.11);
   border-radius: 50%;
   content: "";
   pointer-events: none;
@@ -272,7 +259,7 @@ main:focus-visible {
 
 .eyebrow {
   margin: 0 0 18px;
-  color: var(--red);
+  color: var(--blue);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
@@ -293,7 +280,7 @@ main:focus-visible {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--red-bright);
+  background: var(--blue);
 }
 
 .hero-copy h1 {
@@ -306,7 +293,7 @@ main:focus-visible {
 }
 
 .hero-title-accent {
-  color: #a9bfdf;
+  color: var(--blue-soft);
 }
 
 .hero-role {
@@ -318,15 +305,7 @@ main:focus-visible {
 
 .hero-role span {
   padding-inline: 5px;
-  color: var(--red-bright);
-}
-
-.hero-description {
-  max-width: 570px;
-  margin: 15px 0 0;
-  color: #c1ccdc;
-  font-size: 16px;
-  line-height: 1.75;
+  color: var(--blue-soft);
 }
 
 .hero-actions,
@@ -361,8 +340,8 @@ main:focus-visible {
 }
 
 .button-primary {
-  background: var(--red);
-  color: var(--white);
+  background: var(--blue);
+  color: var(--navy);
 }
 
 .button-secondary {
@@ -371,7 +350,7 @@ main:focus-visible {
 }
 
 .button-light {
-  background: var(--white);
+  background: var(--blue);
   color: var(--navy);
 }
 
@@ -453,7 +432,7 @@ main:focus-visible {
   display: grid;
   place-items: center;
   background: var(--blue);
-  color: var(--white);
+  color: var(--navy);
 }
 
 .profile-placeholder-icon {
@@ -509,14 +488,14 @@ main:focus-visible {
 }
 
 .hero-scroll-link span {
-  color: var(--red-bright);
+  color: var(--blue-soft);
   font-size: 17px;
 }
 
 .statement-band {
   overflow: hidden;
-  background: var(--red);
-  color: var(--white);
+  background: var(--blue);
+  color: var(--navy);
 }
 
 .statement-band-inner {
@@ -530,13 +509,13 @@ main:focus-visible {
 }
 
 .statement-band-inner > span:nth-child(even) {
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(8, 12, 18, 0.55);
   font-weight: 300;
 }
 
 .statement-band-note {
   margin-left: auto;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(8, 12, 18, 0.75);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 400;
@@ -603,17 +582,17 @@ main:focus-visible {
   min-height: 250px;
   padding: clamp(24px, 3.2vw, 44px);
   border: 1px solid var(--line);
-  background: var(--white);
+  background: var(--surface);
 }
 
 .about-card-primary {
-  background: #e4ebf5;
+  background: #1a2430;
 }
 
 .about-card-index {
   display: inline-block;
   margin-bottom: 42px;
-  color: var(--red);
+  color: var(--blue);
   font-family: var(--font-mono);
   font-size: 12px;
 }
@@ -661,7 +640,7 @@ main:focus-visible {
 }
 
 .skills-section {
-  background: var(--white);
+  background: var(--paper);
 }
 
 .skills-grid {
@@ -687,7 +666,7 @@ main:focus-visible {
 }
 
 .skill-card-heading > span {
-  color: var(--red);
+  color: var(--blue);
   font-family: var(--font-mono);
   font-size: 11px;
 }
@@ -714,7 +693,7 @@ main:focus-visible {
   padding: 6px 9px;
   border: 1px solid var(--line);
   background: var(--paper);
-  color: #42516a;
+  color: #b3c0d0;
   font-size: 12px;
   line-height: 1.4;
   transition:
@@ -724,7 +703,7 @@ main:focus-visible {
 }
 
 .projects-section {
-  background: #e9edf4;
+  background: var(--surface);
 }
 
 .projects-grid {
@@ -738,8 +717,8 @@ main:focus-visible {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #d5dce7;
-  background: var(--white);
+  border: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .project-card-featured {
@@ -841,7 +820,7 @@ main:focus-visible {
 }
 
 .project-kicker span:first-child {
-  color: var(--red);
+  color: var(--blue);
 }
 
 .project-details h3 {
@@ -909,7 +888,7 @@ main:focus-visible {
   left: 0;
   width: 5px;
   height: 5px;
-  background: var(--red);
+  background: var(--blue);
   content: "";
 }
 
@@ -944,7 +923,7 @@ main:focus-visible {
   overflow: hidden;
   aspect-ratio: 0.775;
   border: 1px solid var(--line);
-  background: var(--white);
+  background: var(--surface);
 }
 
 .resume-preview img {
@@ -979,7 +958,7 @@ main:focus-visible {
 
 .resume-date {
   margin: 0 0 8px;
-  color: var(--red);
+  color: var(--blue);
   font-family: var(--font-mono);
   font-size: 11px;
 }
@@ -1025,7 +1004,7 @@ main:focus-visible {
 .contact-section {
   position: relative;
   overflow: hidden;
-  background: var(--blue);
+  background: var(--navy);
   color: var(--white);
 }
 
@@ -1051,7 +1030,7 @@ main:focus-visible {
 }
 
 .contact-heading .eyebrow {
-  color: #f5a5ac;
+  color: var(--blue-soft);
 }
 
 .contact-heading h2 {
@@ -1117,7 +1096,7 @@ main:focus-visible {
   grid-column: 2;
   grid-row: 1 / span 2;
   align-self: center;
-  color: #f5a5ac;
+  color: var(--blue-soft);
 }
 
 .site-footer {
@@ -1140,7 +1119,7 @@ main:focus-visible {
 }
 
 .footer-brand span {
-  color: #a9bfdf;
+  color: var(--blue-soft);
 }
 
 .footer-inner p {
@@ -1156,7 +1135,7 @@ main:focus-visible {
 
 .footer-top-link span {
   margin-left: 7px;
-  color: var(--red-bright);
+  color: var(--blue-soft);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1177,16 +1156,16 @@ main:focus-visible {
   }
 
   .button-primary:hover {
-    background: #a91f2d;
+    background: var(--blue-hover);
   }
 
   .button-secondary:hover {
-    border-color: var(--red-bright);
+    border-color: var(--blue);
     color: var(--white);
   }
 
   .button-light:hover {
-    background: #e9edf4;
+    background: var(--blue-hover);
   }
 
   .button:hover .arrow-icon,
@@ -1196,8 +1175,8 @@ main:focus-visible {
 
   .skill-list li:hover,
   .project-tags li:hover {
-    border-color: #9bacc6;
-    background: #f0f3f8;
+    border-color: var(--blue-soft);
+    background: #1d2b3a;
     color: var(--ink-strong);
   }
 
@@ -1209,12 +1188,12 @@ main:focus-visible {
 
   .project-screenshot-button:hover,
   .text-link:hover {
-    color: var(--red);
+    color: var(--blue-soft);
   }
 
   .contact-links > a:hover strong {
     text-decoration: underline;
-    text-decoration-color: #f5a5ac;
+    text-decoration-color: var(--blue-soft);
     text-underline-offset: 4px;
   }
 }
@@ -1223,7 +1202,6 @@ main:focus-visible {
   .hero-eyebrow,
   .hero-copy h1,
   .hero-role,
-  .hero-description,
   .hero-actions,
   .hero-meta {
     opacity: 0;
@@ -1238,7 +1216,6 @@ main:focus-visible {
 .hero-eyebrow,
 .hero-copy h1,
 .hero-role,
-.hero-description,
 .hero-actions,
 .hero-meta {
   transition:
@@ -1256,10 +1233,6 @@ main:focus-visible {
 
 .hero-role {
   transition-delay: 130ms;
-}
-
-.hero-description {
-  transition-delay: 190ms;
 }
 
 .hero-actions {
@@ -1399,7 +1372,7 @@ main:focus-visible {
 
   .nav-link-index {
     display: inline-block;
-    color: var(--red);
+    color: var(--blue);
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 400;
@@ -1469,14 +1442,7 @@ main:focus-visible {
   }
 
   .nav-brand {
-    gap: 9px;
     font-size: 14px;
-  }
-
-  .nav-mark {
-    width: 30px;
-    height: 30px;
-    font-size: 13px;
   }
 
   .hero-section {
@@ -1510,10 +1476,6 @@ main:focus-visible {
   .hero-role {
     margin-top: 20px;
     font-size: 14px;
-  }
-
-  .hero-description {
-    font-size: 15px;
   }
 
   .hero-actions {

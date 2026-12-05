@@ -43,9 +43,6 @@ export default function SectionNavigation() {
         Skip to content
       </a>
       <a className="nav-brand" href="#home" aria-label="Dirke Angeles, home">
-        <span className="nav-mark" aria-hidden="true">
-          D
-        </span>
         <span>
           Dirke <strong>Angeles</strong>
         </span>

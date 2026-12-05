@@ -1,6 +1,5 @@
-import HeroBackgroundVideo from "./components/hero-background-video";
+import Image from "next/image";
 import ProfilePhoto from "./components/profile-photo";
-import TypewriterLoadingScreen from "./components/typewriter-loading-screen";
 import ProjectGallery from "./components/project-gallery";
 import ProjectScreenshot from "./components/project-screenshot";
 import SectionNavigation from "./components/section-navigation";
@@ -8,6 +7,7 @@ import SectionNavigation from "./components/section-navigation";
 type Project = {
   number: string;
   title: string;
+  category: string;
   image?: string;
   screenshots?: { src: string; alt: string; label: string }[];
   description: string;
@@ -22,10 +22,11 @@ const projects: Project[] = [
   {
     number: "01",
     title: "D's Sweet Heritage",
+    category: "Multi-page website",
     image: "/projects/ds-sweet-heritage.jpg",
     description:
       "A multi-page site for a Filipino kakanin business, with a full-width photo hero, woven-pattern heading, and product cards for Puto Bumbong, Kuchinta, and Biko Special.",
-    roleLabel: "My role:",
+    roleLabel: "My role",
     role: "Designed the UI/UX in Miro and Figma, then built it.",
     technologies: ["HTML", "CSS", "JavaScript", "Figma", "Miro"],
     highlights: [
@@ -37,10 +38,11 @@ const projects: Project[] = [
   {
     number: "02",
     title: "Dive",
+    category: "Landing page",
     image: "/projects/dive.jpg",
     description:
       'An ocean-blue, glass-style landing page with rounded navigation, a search field, the headline "Together we keep the blue alive," and a Dive Deeper call to action.',
-    roleLabel: "Focus:",
+    roleLabel: "Focus",
     role: "Layout, rounded components, and a cohesive blue palette.",
     technologies: [],
     highlights: [
@@ -52,10 +54,11 @@ const projects: Project[] = [
   {
     number: "03",
     title: "Regal Time Pieces",
+    category: "Landing page",
     image: "/projects/regal-time-pieces.jpg",
     description:
       'A vintage watch landing page with a dark hero photo, script lettering, an "Explore Collection" button, and round seal-style navigation.',
-    roleLabel: "Focus:",
+    roleLabel: "Focus",
     role: "A strong visual theme with script and condensed type pairing.",
     technologies: [],
     highlights: [
@@ -67,6 +70,7 @@ const projects: Project[] = [
   {
     number: "04",
     title: "Andam Davao",
+    category: "Android application",
     screenshots: [
       {
         src: "/projects/andam-davao-home.jpg",
@@ -86,7 +90,7 @@ const projects: Project[] = [
     ],
     description:
       "A group project for IPT: an Android emergency preparedness app for Davao City, with evacuation centers, public alerts, emergency contacts, hazard updates, preparedness guides, and notifications.",
-    roleLabel: "Built with:",
+    roleLabel: "Built with",
     role: "Kotlin, Jetpack Compose, and Firebase services.",
     technologies: [
       "Kotlin",
@@ -105,377 +109,472 @@ const projects: Project[] = [
   },
 ];
 
+const skillGroups = [
+  {
+    title: "Front-end development",
+    skills: [
+      "HTML5",
+      "CSS3",
+      "JavaScript (basic to intermediate)",
+      "Responsive web design",
+      "Currently learning Next.js",
+    ],
+  },
+  {
+    title: "UI/UX design",
+    skills: [
+      "UI/UX design (entry level)",
+      "Wireframing",
+      "Prototyping",
+      "Figma",
+      "Miro",
+    ],
+  },
+  {
+    title: "Android development",
+    skills: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Firebase Authentication",
+      "Cloud Firestore",
+      "Firebase Realtime Database",
+      "Firebase Cloud Messaging",
+    ],
+  },
+  {
+    title: "Back-end development",
+    skills: ["Entry level", "Currently learning"],
+  },
+  {
+    title: "Tools",
+    skills: [
+      "Visual Studio Code",
+      "Android Studio",
+      "Firebase",
+      "Git & GitHub (basic)",
+      "Microsoft Word",
+      "Excel",
+      "PowerPoint",
+    ],
+  },
+  {
+    title: "Computer systems",
+    skills: [
+      "Computer Systems Servicing NC II",
+      "Install & configure computer systems",
+      "Set up computer networks & servers",
+      "Maintain & repair systems",
+    ],
+  },
+];
+
+function ArrowIcon() {
+  return (
+    <svg
+      className="arrow-icon"
+      viewBox="0 0 20 20"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M3.5 10h12m-5-5 5 5-5 5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <>
-      <TypewriterLoadingScreen />
-      <header
-        className="nav-wrap"
-        style={{
-          backdropFilter: "blur(18px) saturate(140%)",
-          WebkitBackdropFilter: "blur(18px) saturate(140%)",
-        }}
-      >
+      <header className="site-header">
         <SectionNavigation />
       </header>
 
-      <main id="main">
-        <section id="home" className="hero-section">
-          <HeroBackgroundVideo />
-          <div className="hero-copy">
-            <p className="eyebrow">Hi there, I&apos;m</p>
-            <h1>I Am a Web Developer</h1>
-            <p className="hero-role">
-              Dirke Angeles <span aria-hidden="true">·</span> BSIT Student
-            </p>
-            <p className="hero-description">
-              I&apos;m a front-end developer and UI/UX designer in the making,
-              building responsive websites and thoughtful digital experiences
-              while studying Information Technology at Holy Cross of Davao
-              College.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-primary hero-cta" href="#about">
-                Get to Know Me
-                <svg
-                  className="hero-cta-arrow"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M5 12h14m-6-6 6 6-6 6"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </a>
+      <main id="main" tabIndex={-1}>
+        <section id="home" className="hero-section" aria-labelledby="hero-title">
+          <div className="hero-inner page-wrap">
+            <div className="hero-copy">
+              <p className="eyebrow hero-eyebrow">
+                <span className="eyebrow-mark" aria-hidden="true" />
+                BSIT student <span aria-hidden="true">/</span> Davao City
+              </p>
+              <h1 id="hero-title">
+                Aspiring front-end developer
+                <span className="hero-title-accent"> &amp; UI/UX designer.</span>
+              </h1>
+              <p className="hero-role">
+                Dirke Angeles <span aria-hidden="true">·</span> Holy Cross of
+                Davao College
+              </p>
+              <p className="hero-description">
+                I&apos;m a BSIT student learning to build responsive websites
+                and thoughtful digital experiences, with an interest in
+                front-end development, UI/UX design, and back-end development.
+              </p>
+              <div className="hero-actions">
+                <a className="button button-primary" href="#projects">
+                  See my projects <ArrowIcon />
+                </a>
+                <a className="button button-secondary" href="#about">
+                  Get to know me
+                </a>
+              </div>
+              <div className="hero-meta" aria-label="Portfolio overview">
+                <p>
+                  <span>Currently studying</span>
+                  <strong>Information Technology</strong>
+                </p>
+                <p>
+                  <span>Selected work</span>
+                  <strong>Web &amp; Android</strong>
+                </p>
+              </div>
+            </div>
+
+            <aside className="hero-art">
+              <span className="hero-art-rule" aria-hidden="true" />
+              <ProfilePhoto />
+              <span className="hero-art-index" aria-hidden="true">
+                DA / 01
+              </span>
+            </aside>
+          </div>
+          <a className="hero-scroll-link" href="#about">
+            Scroll to about <span aria-hidden="true">↓</span>
+          </a>
+        </section>
+
+        <div className="statement-band" aria-label="Design, build, refine">
+          <div className="statement-band-inner page-wrap">
+            <span>Design</span>
+            <span aria-hidden="true">/</span>
+            <span>Build</span>
+            <span aria-hidden="true">/</span>
+            <span>Refine</span>
+            <span className="statement-band-note">A process I use to learn</span>
+          </div>
+        </div>
+
+        <section id="about" className="section about-section" aria-labelledby="about-title">
+          <div className="page-wrap">
+            <div className="section-heading">
+              <p className="eyebrow">01 / About</p>
+              <h2 id="about-title">A student who learns by making.</h2>
+              <p className="section-intro">
+                I study Information Technology at Holy Cross of Davao College
+                and build projects to put my coursework into practice.
+              </p>
+            </div>
+
+            <div className="about-grid">
+              <article className="about-card about-card-primary">
+                <span className="about-card-index" aria-hidden="true">
+                  01
+                </span>
+                <h3>Education</h3>
+                <p>
+                  I&apos;m in my second year of the BSIT program at Holy Cross
+                  of Davao College. My coursework includes web development,
+                  human-computer interaction, programming, and UI/UX.
+                </p>
+                <p>
+                  I completed Senior High School in Computer Systems Servicing
+                  at F. Bustamante National High School from 2023 to 2025.
+                </p>
+              </article>
+              <article className="about-card">
+                <span className="about-card-index" aria-hidden="true">
+                  02
+                </span>
+                <h3>What I&apos;m learning</h3>
+                <p>
+                  I focus on front-end development, turning designs into
+                  responsive pages. I&apos;m building entry-level UI/UX skills
+                  through wireframes and prototypes, and learning back-end
+                  development.
+                </p>
+              </article>
+              <article className="about-card">
+                <span className="about-card-index" aria-hidden="true">
+                  03
+                </span>
+                <h3>How I work</h3>
+                <p>
+                  I plan the layout first, then code and refine it. I aim for
+                  clean layouts, consistent branding, and simple navigation.
+                </p>
+              </article>
+              <article className="about-card about-card-note">
+                <p>
+                  I want to strengthen my front-end and design skills, deepen
+                  my JavaScript knowledge, and add back-end skills so I can
+                  build complete web applications. I&apos;m open to learning
+                  on real team projects.
+                </p>
+                <span>Dirke Angeles / Davao City</span>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" className="section skills-section" aria-labelledby="skills-title">
+          <div className="page-wrap">
+            <div className="section-heading section-heading-row">
+              <div>
+                <p className="eyebrow">02 / Skills</p>
+                <h2 id="skills-title">Tools I&apos;m learning and using.</h2>
+              </div>
+              <p className="section-intro">
+                These skills reflect my resume, coursework, and projects. My
+                experience is still developing.
+              </p>
+            </div>
+
+            <div className="skills-grid">
+              {skillGroups.map((group, index) => (
+                <article className="skill-card" key={group.title}>
+                  <div className="skill-card-heading">
+                    <span aria-hidden="true">{`0${index + 1}`}</span>
+                    <h3>{group.title}</h3>
+                  </div>
+                  <ul className="skill-list">
+                    {group.skills.map((skill) => (
+                      <li key={skill}>{skill}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="section projects-section" aria-labelledby="projects-title">
+          <div className="page-wrap">
+            <div className="section-heading section-heading-row">
+              <div>
+                <p className="eyebrow">03 / Selected work</p>
+                <h2 id="projects-title">Projects from web to Android.</h2>
+              </div>
+              <p className="section-intro">
+                Four projects across websites and Android, including an
+                emergency preparedness app for Davao City.
+              </p>
+            </div>
+
+            <div className="projects-grid">
+              {projects.map((project, index) => {
+                const previewHref =
+                  project.image ?? project.screenshots?.[0]?.src;
+
+                return (
+                  <article
+                    className={`project-card${index === 0 ? " project-card-featured" : ""}${project.screenshots ? " project-card-android" : ""}`}
+                    key={project.number}
+                  >
+                    {project.screenshots ? (
+                      <ProjectGallery
+                        images={project.screenshots}
+                        title={project.title}
+                      />
+                    ) : project.image ? (
+                      <ProjectScreenshot
+                        src={project.image}
+                        alt={`${project.title} website screenshot`}
+                        title={project.title}
+                      />
+                    ) : null}
+
+                    <div className="project-details">
+                      <div className="project-kicker">
+                        <span>{project.number}</span>
+                        <span>{project.category}</span>
+                      </div>
+                      <h3>{project.title}</h3>
+                      <p className="project-description">{project.description}</p>
+                      <p className="project-role">
+                        <strong>{project.roleLabel}:</strong> {project.role}
+                      </p>
+                      {project.technologies.length > 0 && (
+                        <ul
+                          className="project-tags"
+                          aria-label={`${project.title} technologies`}
+                        >
+                          {project.technologies.map((technology) => (
+                            <li key={technology}>{technology}</li>
+                          ))}
+                        </ul>
+                      )}
+                      <ul className="project-highlights">
+                        {project.highlights.map((highlight) => (
+                          <li key={highlight}>{highlight}</li>
+                        ))}
+                      </ul>
+                      <div className="project-actions">
+                        {previewHref && (
+                          <a
+                            className="text-link"
+                            href={previewHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`View ${project.title} project preview in a new tab`}
+                          >
+                            View project preview <ArrowIcon />
+                          </a>
+                        )}
+                        {project.githubUrl && (
+                          <a
+                            className="text-link"
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            View on GitHub <ArrowIcon />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="resume"
+          className="section resume-section"
+          aria-labelledby="resume-title"
+        >
+          <div className="page-wrap">
+            <div className="section-heading">
+              <p className="eyebrow">04 / Resume &amp; education</p>
+              <h2 id="resume-title">Education and credentials.</h2>
+              <p className="section-intro">
+                My resume includes my education, project experience, and
+                technical skills.
+              </p>
+            </div>
+
+            <div className="resume-layout">
               <a
-                className="button button-secondary"
+                className="resume-preview"
                 href="/resume/dirke-angeles-resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Open Dirke Angeles's resume PDF in a new tab"
               >
-                View Resume
+                <Image
+                  src="/resume/dirke-angeles-resume.png"
+                  alt="Preview of Dirke Angeles's resume"
+                  fill
+                  sizes="(max-width: 760px) 100vw, 48vw"
+                />
+                <span className="resume-preview-label">Resume / PDF</span>
               </a>
+
+              <div className="resume-content">
+                <article className="resume-block">
+                  <p className="resume-date">2025 - Present</p>
+                  <h3>Bachelor of Science in Information Technology</h3>
+                  <p>Holy Cross of Davao College</p>
+                  <ul>
+                    <li>Second-year college student</li>
+                    <li>
+                      Relevant coursework: Web Development, Human-Computer
+                      Interaction, Programming, UI/UX Design
+                    </li>
+                  </ul>
+                </article>
+                <article className="resume-block">
+                  <p className="resume-date">2023 - 2025</p>
+                  <h3>Senior High School - CSS</h3>
+                  <p>F. Bustamante National High School</p>
+                </article>
+                <article className="resume-block resume-block-credential">
+                  <p className="resume-date">Credential</p>
+                  <h3>Computer Systems Servicing NC II</h3>
+                  <p>Computer systems installation, networking, and maintenance.</p>
+                </article>
+                <div className="resume-actions">
+                  <a
+                    className="button button-primary"
+                    href="/resume/dirke-angeles-resume.pdf"
+                    download="Dirke-Angeles-Resume.pdf"
+                  >
+                    Download resume <ArrowIcon />
+                  </a>
+                  <a
+                    className="button button-secondary"
+                    href="/resume/dirke-angeles-resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open resume
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
+        </section>
 
-          <aside className="hero-portrait" aria-label="Portrait">
-            <ProfilePhoto />
-          </aside>
-        </section>
-        <section id="about" className="section about-section">
-          <div className="section-heading">
-            <p className="eyebrow">About</p>
-            <h2>About Me</h2>
-          </div>
-          <div className="about-grid">
-            <article className="about-card">
-              <h3>Education</h3>
+        <section
+          id="contact"
+          className="section contact-section"
+          aria-labelledby="contact-title"
+        >
+          <div className="page-wrap">
+            <div className="contact-heading">
+              <p className="eyebrow">05 / Contact</p>
+              <h2 id="contact-title">Let&apos;s talk about what you&apos;re building.</h2>
               <p>
-                I&apos;m in my second year of the BSIT program at Holy Cross
-                of Davao College. My coursework includes web development,
-                human-computer interaction, programming, and UI/UX. I
-                completed Senior High School in Computer Systems Servicing at
-                F. Bustamante National High School from 2023 to 2025.
+                I&apos;m happy to hear about learning opportunities,
+                collaborations, and feedback on my work.
               </p>
-            </article>
-            <article className="about-card">
-              <h3>Focus Areas</h3>
-              <p>
-                I focus on front-end development, turning designs into clean,
-                responsive pages. I&apos;m building entry-level UI/UX skills
-                through wireframes and prototypes, and I&apos;m learning
-                back-end development.
-              </p>
-            </article>
-            <article className="about-card">
-              <h3>Learning &amp; Problem Solving</h3>
-              <p>
-                I learn through coursework and building. I plan the layout
-                first, then code and refine it, aiming for clean layouts,
-                consistent branding, and simple navigation.
-              </p>
-            </article>
-            <article className="about-card">
-              <h3>Where I&apos;m Headed</h3>
-              <p>
-                I want to strengthen my front-end and design skills, deepen my
-                JavaScript knowledge, and add back-end skills so I can build
-                complete web applications. I&apos;m open to learning on real
-                team projects.
-              </p>
-            </article>
-          </div>
-        </section>
-        <section id="skills" className="section">
-          <div className="section-heading">
-            <p className="eyebrow">Skills</p>
-            <h2>What I Work With</h2>
-            <p className="section-intro">
-              Taken from my resume, projects, and certificate. I&apos;m a
-              student, so levels are stated plainly.
-            </p>
-          </div>
-          <div className="skills-grid">
-            <article className="skill-card">
-              <h3>Front-End Development</h3>
-              <ul className="skill-tags" aria-label="Front-end development skills">
-                <li>HTML5</li>
-                <li>CSS3</li>
-                <li>JavaScript (basic to intermediate)</li>
-                <li>Responsive web design</li>
-                <li>Currently learning Next.js</li>
-              </ul>
-            </article>
-            <article className="skill-card">
-              <h3>UI/UX Design</h3>
-              <ul className="skill-tags" aria-label="UI/UX design skills">
-                <li>UI/UX design (entry level)</li>
-                <li>Wireframing</li>
-                <li>Prototyping</li>
-                <li>Figma</li>
-                <li>Miro</li>
-              </ul>
-            </article>
-            <article className="skill-card">
-              <h3>Android Development</h3>
-              <ul className="skill-tags" aria-label="Android development skills">
-                <li>Kotlin</li>
-                <li>Jetpack Compose</li>
-                <li>Firebase Authentication</li>
-                <li>Cloud Firestore</li>
-                <li>Firebase Realtime Database</li>
-                <li>Firebase Cloud Messaging</li>
-              </ul>
-            </article>
-            <article className="skill-card">
-              <h3>Back-End Development</h3>
-              <ul className="skill-tags" aria-label="Back-end development skills">
-                <li>Entry level</li>
-                <li>Currently learning</li>
-              </ul>
-            </article>
-            <article className="skill-card">
-              <h3>Tools</h3>
-              <ul className="skill-tags" aria-label="Tools">
-                <li>Visual Studio Code</li>
-                <li>Android Studio</li>
-                <li>Firebase</li>
-                <li>Git &amp; GitHub (basic)</li>
-                <li>Microsoft Word</li>
-                <li>Excel</li>
-                <li>PowerPoint</li>
-              </ul>
-            </article>
-            <article className="skill-card">
-              <h3>Computer Systems</h3>
-              <ul className="skill-tags" aria-label="Computer systems skills">
-                <li>Computer Systems Servicing NC II</li>
-                <li>Install &amp; configure computer systems</li>
-                <li>Set up computer networks &amp; servers</li>
-                <li>Maintain &amp; repair systems</li>
-              </ul>
-            </article>
-          </div>
-        </section>
-        <section id="projects" className="section">
-          <div className="section-heading">
-            <p className="eyebrow">Projects</p>
-            <h2>Featured Projects</h2>
-            <p className="section-intro">
-              Four projects across web and Android, including an emergency
-              preparedness app for Davao City.
-            </p>
-          </div>
-          <div className="projects-list">
-            {projects.map((project) => (
-              <article className="project-card" key={project.number}>
-                {project.screenshots ? (
-                  <ProjectGallery
-                    images={project.screenshots}
-                    title={project.title}
-                  />
-                ) : project.image ? (
-                  <ProjectScreenshot
-                    src={project.image}
-                    alt={`${project.title} website screenshot`}
-                    title={project.title}
-                  />
-                ) : null}
-                <div className="project-details">
-                  <p className="project-label">Project {project.number}</p>
-                  <h3>{project.title}</h3>
-                  <p className="project-description">{project.description}</p>
-                  <p className="project-role">
-                    <strong>{project.roleLabel}</strong> {project.role}
-                  </p>
-                  {project.technologies.length > 0 && (
-                    <ul
-                      className="project-tags"
-                      aria-label={`${project.title} technologies`}
-                    >
-                      {project.technologies.map((technology) => (
-                        <li key={technology}>{technology}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {project.githubUrl && (
-                    <a
-                      className="button button-secondary project-repo-link"
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View on GitHub
-                    </a>
-                  )}
-                  <ul className="project-highlights">
-                    {project.highlights.map((highlight) => (
-                      <li key={highlight}>{highlight}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section id="resume" className="section resume-section">
-          <div className="section-heading">
-            <p className="eyebrow">Resume</p>
-            <h2>Experience &amp; Education</h2>
-            <p className="section-intro">
-              Front-end development, UI/UX design, web projects, and my
-              BSIT education in one document.
-            </p>
-          </div>
-          <div className="resume-grid">
-            <article className="resume-preview">
-              <img
-                src="/resume/dirke-angeles-resume.png"
-                alt="Screenshot of Dirke Angeles resume"
-              />
-            </article>
-            <article className="resume-details">
-              <h3>Dirke Angeles</h3>
-              <p className="resume-summary">
-                Motivated and detail-oriented BSIT student with foundational
-                knowledge in front-end development and UI/UX design.
-              </p>
-              <dl className="resume-facts">
-                <div>
-                  <dt>Experience</dt>
-                  <dd>Front-End Developer &amp; UI/UX Designer</dd>
-                </div>
-                <div>
-                  <dt>Education</dt>
-                  <dd>Bachelor of Science in Information Technology</dd>
-                </div>
-                <div>
-                  <dt>Location</dt>
-                  <dd>Davao City, Philippines</dd>
-                </div>
-              </dl>
-              <div className="resume-actions">
-                <a
-                  className="button button-primary"
-                  href="/resume/dirke-angeles-resume.pdf"
-                  download="Dirke-Angeles-Resume.pdf"
-                >
-                  Download PDF
-                </a>
-                <a
-                  className="button button-secondary"
-                  href="/resume/dirke-angeles-resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open Resume
-                </a>
-              </div>
-            </article>
-          </div>
-        </section>
-        <section id="contact" className="section">
-          <div className="section-heading">
-            <p className="eyebrow">Contact</p>
-            <h2>Get In Touch</h2>
-            <p className="section-intro">
-              I&apos;m happy to hear about learning opportunities,
-              collaborations, and feedback on my work.
-            </p>
-          </div>
-          <div className="contact-grid">
-            <article className="contact-card">
-              <span className="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M3.75 6.75h16.5v10.5H3.75z"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="m4.5 7.5 7.5 6 7.5-6"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
+              <a
+                className="button button-light"
+                href="mailto:dirkeangeles05@gmail.com"
+              >
+                Email Dirke <ArrowIcon />
+              </a>
+            </div>
+
+            <div className="contact-links">
+              <a href="mailto:dirkeangeles05@gmail.com">
+                <span>Email</span>
+                <strong>dirkeangeles05@gmail.com</strong>
+                <ArrowIcon />
+              </a>
+              <a
+                href="https://github.com/daku48"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GitHub</span>
+                <strong>daku48</strong>
+                <ArrowIcon />
+              </a>
               <div>
-                <h3>Email</h3>
-                <a href="mailto:dirkeangeles05@gmail.com">
-                  dirkeangeles05@gmail.com
-                </a>
+                <span>Location</span>
+                <strong>Davao City, Philippines</strong>
               </div>
-            </article>
-            <article className="contact-card">
-              <span className="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M19 10.1c0 5-7 10.15-7 10.15S5 15.1 5 10.1a7 7 0 1 1 14 0Z"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinejoin="round"
-                  />
-                  <circle
-                    cx="12"
-                    cy="10"
-                    r="2.25"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                  />
-                </svg>
-              </span>
-              <div>
-                <h3>Location</h3>
-                <p>Davao City, Philippines</p>
-              </div>
-            </article>
-          </div>
-          <div className="contact-actions">
-            <a
-              className="button button-primary"
-              href="mailto:dirkeangeles05@gmail.com"
-            >
-              Send me an email
-            </a>
+            </div>
           </div>
         </section>
       </main>
+
       <footer className="site-footer">
-        <div className="footer-inner">
+        <div className="footer-inner page-wrap">
           <a className="footer-brand" href="#home">
-            Dirke Angeles
+            Dirke <span>Angeles</span>
           </a>
-          <p className="footer-copyright">
-            &copy; 2026 Dirke Romaine D. Angeles.
-          </p>
+          <p>© 2026 Dirke Romaine D. Angeles</p>
+          <a className="footer-top-link" href="#home">
+            Back to top <span aria-hidden="true">↑</span>
+          </a>
         </div>
       </footer>
     </>

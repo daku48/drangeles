@@ -33,7 +33,7 @@ export default function ProjectGallery({
               fill
               sizes="(max-width: 640px) 28vw, (max-width: 850px) 24vw, 14vw"
             />
-            <span className="project-gallery-caption">{image.label}</span>
+            <span className="sr-only">{image.label}</span>
           </a>
         </li>
       ))}

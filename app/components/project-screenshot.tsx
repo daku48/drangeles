@@ -42,14 +42,6 @@ export default function ProjectScreenshot({
           onError={() => setUnavailable(true)}
         />
       </a>
-      <a
-        className="button button-secondary project-screenshot-button"
-        href={src}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        View Full Screenshot
-      </a>
     </figure>
   );
 }

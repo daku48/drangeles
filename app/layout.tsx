@@ -1,6 +1,11 @@
-import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+
+const geist = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -8,18 +13,34 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dirke Angeles | Front-End Developer & UI/UX Designer",
+  title: "Dirke Angeles | Aspiring Front-End Developer & UI/UX Designer",
   description:
-    "Portfolio of Dirke Romaine D. Angeles, a BSIT student focused on front-end development and UI/UX design in Davao City.",
+    "Portfolio of Dirke Romaine D. Angeles, a BSIT student at Holy Cross of Davao College learning front-end development, UI/UX design, and back-end development.",
+  openGraph: {
+    title: "Dirke Angeles | Developer Portfolio",
+    description:
+      "Selected web and Android projects by Dirke Romaine D. Angeles, a BSIT student in Davao City.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Dirke Angeles | Developer Portfolio",
+    description:
+      "Selected web and Android projects by Dirke Romaine D. Angeles.",
+  },
+  icons: {
+    icon: "/favicon.svg",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#111c32",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={geistMono.variable}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
       <body>
-        <a href="#main" className="skip-link">
-          Skip to main content
-        </a>
         {children}
       </body>
     </html>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import ProfilePhoto from "./components/profile-photo";
 import ProjectGallery from "./components/project-gallery";
 import ProjectScreenshot from "./components/project-screenshot";
+import ScrollReveal from "./components/scroll-reveal";
 import SectionNavigation from "./components/section-navigation";
 
 type Project = {
@@ -190,6 +191,7 @@ function ArrowIcon() {
 export default function Home() {
   return (
     <>
+      <ScrollReveal />
       <header className="site-header">
         <SectionNavigation />
       </header>
@@ -244,7 +246,10 @@ export default function Home() {
         </section>
 
         <div className="statement-band" aria-label="Design, build, refine">
-          <div className="statement-band-inner page-wrap">
+          <div
+            className="statement-band-inner page-wrap"
+            data-scroll-reveal="slide"
+          >
             <span>Design</span>
             <span aria-hidden="true">/</span>
             <span>Build</span>
@@ -258,7 +263,9 @@ export default function Home() {
           <div className="page-wrap">
             <div className="section-heading">
               <p className="eyebrow">01 / About</p>
-              <h2 id="about-title">A student who learns by making.</h2>
+              <h2 id="about-title" data-scroll-reveal="clip">
+                A student who learns by making.
+              </h2>
               <p className="section-intro">
                 I study Information Technology at Holy Cross of Davao College
                 and build projects to put my coursework into practice.
@@ -321,7 +328,9 @@ export default function Home() {
             <div className="section-heading section-heading-row">
               <div>
                 <p className="eyebrow">02 / Skills</p>
-                <h2 id="skills-title">Tools I&apos;m learning and using.</h2>
+                <h2 id="skills-title" data-scroll-reveal="clip">
+                  Tools I&apos;m learning and using.
+                </h2>
               </div>
               <p className="section-intro">
                 These skills reflect my resume, coursework, and projects. My
@@ -352,7 +361,9 @@ export default function Home() {
             <div className="section-heading section-heading-row">
               <div>
                 <p className="eyebrow">03 / Selected work</p>
-                <h2 id="projects-title">Projects from web to Android.</h2>
+                <h2 id="projects-title" data-scroll-reveal="clip">
+                  Projects from web to Android.
+                </h2>
               </div>
               <p className="section-intro">
                 Four projects across websites and Android, including an
@@ -447,7 +458,9 @@ export default function Home() {
           <div className="page-wrap">
             <div className="section-heading">
               <p className="eyebrow">04 / Resume &amp; education</p>
-              <h2 id="resume-title">Education and credentials.</h2>
+              <h2 id="resume-title" data-scroll-reveal="clip">
+                Education and credentials.
+              </h2>
               <p className="section-intro">
                 My resume includes my education, project experience, and
                 technical skills.
@@ -524,7 +537,9 @@ export default function Home() {
           <div className="page-wrap">
             <div className="contact-heading">
               <p className="eyebrow">05 / Contact</p>
-              <h2 id="contact-title">Let&apos;s talk about what you&apos;re building.</h2>
+              <h2 id="contact-title" data-scroll-reveal="clip">
+                Let&apos;s talk about what you&apos;re building.
+              </h2>
               <p>
                 I&apos;m happy to hear about learning opportunities,
                 collaborations, and feedback on my work.

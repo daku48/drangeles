@@ -14,6 +14,7 @@
   --font-sans: var(--font-geist-sans), "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --wrap: 1280px;
   --gutter: clamp(24px, 5vw, 80px);
 }
@@ -109,6 +110,28 @@ main:focus-visible {
   to {
     transform: scaleX(1);
   }
+}
+
+html.has-scroll-reveal [data-scroll-reveal="clip"] {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 600ms var(--ease-in-out);
+}
+
+html.has-scroll-reveal [data-scroll-reveal="clip"][data-visible] {
+  clip-path: inset(0);
+}
+
+html.has-scroll-reveal [data-scroll-reveal="slide"] {
+  opacity: 0;
+  transform: translateX(-4%);
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 600ms var(--ease-out);
+}
+
+html.has-scroll-reveal [data-scroll-reveal="slide"][data-visible] {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .nav {
@@ -1703,6 +1726,13 @@ main:focus-visible {
 
   .site-header::after {
     display: none;
+  }
+
+  html.has-scroll-reveal [data-scroll-reveal] {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .project-card-featured .project-image {

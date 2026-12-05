@@ -4,6 +4,7 @@ import ProjectGallery from "./components/project-gallery";
 import ProjectScreenshot from "./components/project-screenshot";
 import ScrollReveal from "./components/scroll-reveal";
 import SectionNavigation from "./components/section-navigation";
+import StatementBanner from "./components/statement-banner";
 
 type Project = {
   number: string;
@@ -245,19 +246,7 @@ export default function Home() {
           </a>
         </section>
 
-        <div className="statement-band" aria-label="Design, build, refine">
-          <div
-            className="statement-band-inner page-wrap"
-            data-scroll-reveal="slide"
-          >
-            <span>Design</span>
-            <span aria-hidden="true">/</span>
-            <span>Build</span>
-            <span aria-hidden="true">/</span>
-            <span>Refine</span>
-            <span className="statement-band-note">A process I use to learn</span>
-          </div>
-        </div>
+        <StatementBanner />
 
         <section id="about" className="section about-section" aria-labelledby="about-title">
           <div className="page-wrap">

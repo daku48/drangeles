@@ -31,6 +31,7 @@ export default function ProjectGallery({
               src={image.src}
               alt={image.alt}
               fill
+              data-scroll-reveal="media"
               sizes="(max-width: 640px) 28vw, (max-width: 850px) 24vw, 14vw"
             />
             <span className="sr-only">{image.label}</span>

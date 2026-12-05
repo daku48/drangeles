@@ -38,6 +38,7 @@ export default function ProjectScreenshot({
           src={src}
           alt={alt}
           fill
+          data-scroll-reveal="media"
           sizes="(max-width: 640px) 100vw, (max-width: 850px) 85vw, 45vw"
           onError={() => setUnavailable(true)}
         />

@@ -479,6 +479,7 @@ export default function Home() {
                   src="/resume/dirke-angeles-resume.png"
                   alt="Preview of Dirke Angeles's resume"
                   fill
+                  data-scroll-reveal="media"
                   sizes="(max-width: 760px) 100vw, 48vw"
                 />
                 <span className="resume-preview-label">Resume / PDF</span>
